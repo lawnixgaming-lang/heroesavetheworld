@@ -4,344 +4,254 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heroes Save the World - Online Fantasy RPG for Android</title>
-<meta name="description" content="A world is falling to monsters. Recruit 13 heroes, explore three kingdoms in one open world, team up with friends online and defeat giant dungeon bosses. Free on Android.">
-<meta name="theme-color" content="#140a12">
-<!-- Facebook / Discord link previews. Once the site is online, change img/share.jpg to the full address,
-     for example https://yourname.github.io/heroes/img/share.jpg -->
+<meta name="description" content="Recruit 13 heroes, explore three kingdoms in one open world, team up with friends online and defeat giant dungeon bosses. Free on Android.">
+<meta name="theme-color" content="#110a10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Heroes Save the World - Online Fantasy RPG">
 <meta property="og:description" content="Recruit 13 heroes, team up with friends and defeat giant dungeon bosses. Free on Android.">
-<meta property="og:image" content="img/share.jpg">
+<meta property="og:image" content="https://lawnixgaming-lang.github.io/heroesavetheworld/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #120a10; --bg2: #1c1018; --panel: #22141c; --gold: #f2b638; --gold2: #ffe39a; --ink: #f6ead6; --dim: #b9a898;
-  --green: #4fd05a; --green2: #1f8a2a; --line: rgba(242, 182, 56, .28);
+  --bg: #110a10; --bg2: #180e16; --card: #1f131b; --line: rgba(240, 180, 60, .18); --line2: rgba(240, 180, 60, .45);
+  --gold: #f0b43c; --gold2: #ffe2a0; --ink: #f3e9dc; --dim: #a89788; --green: #46c853; --green2: #1d7f28;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
-a { color: inherit; }
-.pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
-h1, h2, h3 { font-family: Cinzel, Georgia, serif; line-height: 1.15; margin: 0; }
-h2 { font-size: clamp(30px, 4.6vw, 48px); text-align: center; background: linear-gradient(#fff6cf, var(--gold) 55%, #c06a16); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 3px 0 #2a0c08); }
-.kicker { text-align: center; color: var(--gold); letter-spacing: 4px; font-weight: 800; font-size: 13px; text-transform: uppercase; margin-bottom: 10px; }
-.lead { text-align: center; color: var(--dim); max-width: 640px; margin: 14px auto 0; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-section { padding: 90px 0; position: relative; }
+a { color: inherit; text-decoration: none; }
+.px { image-rendering: pixelated; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+section { padding: 64px 0; }
+.head { text-align: center; margin-bottom: 32px; }
+.eyebrow { display: inline-block; color: var(--gold); font-size: 11.5px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+h2 { font-family: Cinzel, Georgia, serif; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; margin: 0; color: var(--gold2); }
+.head p { color: var(--dim); max-width: 520px; margin: 8px auto 0; }
 
-/* ---------- nav ---------- */
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, box-shadow .3s; }
-nav.solid { background: rgba(18, 10, 16, .92); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); }
-nav .wrap { display: flex; align-items: center; gap: 22px; height: 66px; }
-.brand { display: flex; white-space: nowrap; min-width: 0; align-items: center; gap: 10px; text-decoration: none; font-family: Cinzel, serif; font-weight: 900; font-size: 18px; color: var(--gold2); }
-.brand img { width: 36px; height: 36px; border-radius: 9px; }
-nav .links { display: flex; gap: 22px; margin-left: auto; }
-nav .links a { text-decoration: none; color: var(--dim); font-weight: 600; font-size: 15px; }
-nav .links a:hover { color: var(--gold2); }
-@media (max-width: 760px) { nav .links { display: none; } nav .btn-sm { margin-left: auto; } }
-@media (max-width: 460px) { .brand span { display: none; } .btn-dl { font-size: 17px; padding: 15px 26px; max-width: 92vw; } .btn-dl svg { width: 26px; height: 26px; } }
-
-/* ---------- buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none; font-weight: 800; border-radius: 999px; cursor: pointer; border: 0;
-  transition: transform .15s, box-shadow .15s, filter .15s; }
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; font-weight: 800; font-size: 15px; padding: 12px 20px; transition: transform .15s, filter .15s, box-shadow .15s; }
 .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-.btn-dl { background: linear-gradient(#8af07a, var(--green) 45%, var(--green2)); color: #fff; font-size: 21px; padding: 18px 38px; text-shadow: 0 2px 0 #145a18;
-  box-shadow: 0 0 0 4px #123a14, 0 10px 30px rgba(80, 220, 90, .45); animation: glow 2.2s ease-in-out infinite; }
-.btn-dl svg { width: 30px; height: 30px; flex: none; }
-.btn-dl small { display: block; font-size: 12px; font-weight: 600; opacity: .9; letter-spacing: .5px; text-shadow: none; }
-.btn-dl span { text-align: left; line-height: 1.15; }
-@keyframes glow { 50% { box-shadow: 0 0 0 4px #123a14, 0 10px 46px rgba(110, 255, 120, .75); } }
-.btn-ghost { color: var(--gold2); border: 2px solid var(--gold); padding: 14px 28px; font-size: 16px; background: rgba(0, 0, 0, .35); }
-.btn-sm { font-size: 14px; padding: 9px 18px; background: linear-gradient(#8af07a, var(--green) 45%, var(--green2)); color: #fff; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn-dl { color: #fff; background: linear-gradient(#6fe06a, var(--green) 50%, var(--green2)); box-shadow: 0 6px 20px rgba(70, 200, 83, .35), inset 0 -2px 0 rgba(0,0,0,.2); }
+.btn-dl small { display: block; font-size: 11px; font-weight: 600; opacity: .9; margin-top: -2px; }
+.btn-dl span { line-height: 1.25; }
+.btn-line { color: var(--gold2); border: 1.5px solid var(--line2); background: rgba(0,0,0,.25); }
+.btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 10px; }
 
-/* ---------- hero ---------- */
-.hero { position: relative; min-height: 100vh; padding: 110px 0 0; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
-  background: linear-gradient(180deg, rgba(18,10,16,.25) 0%, rgba(18,10,16,.35) 55%, var(--bg) 96%), url(img/hero_bg.jpg) center 30% / cover no-repeat; }
-.hero::before { content: ""; position: absolute; left: 50%; top: 18%; width: 900px; height: 600px; transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(255, 190, 100, .35), transparent); pointer-events: none; }
-.hero .logo { width: min(720px, 92vw); position: relative; filter: drop-shadow(0 8px 18px rgba(0,0,0,.65)); animation: float 4s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-8px); } }
-.tagline { font-family: Cinzel, serif; font-weight: 700; font-size: clamp(18px, 2.4vw, 26px); color: #fff3d6; text-shadow: 0 2px 6px #000; margin: 8px 16px 26px; position: relative; }
-.cta-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; position: relative; }
-.meta { margin-top: 14px; color: #e8d8c0; font-size: 14px; text-shadow: 0 1px 3px #000; position: relative; }
-.meta b { color: var(--gold2); }
-.lineup { width: min(980px, 100vw); margin-top: auto; padding-top: 30px; position: relative; filter: drop-shadow(0 0 18px rgba(255, 200, 120, .35)); }
+/* nav */
+nav { position: sticky; top: 0; z-index: 50; background: rgba(17, 10, 16, .82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; height: 58px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 9px; font-family: Cinzel, serif; font-weight: 900; font-size: 15px; color: var(--gold2); white-space: nowrap; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.links { display: flex; gap: 20px; margin-left: auto; font-size: 14px; font-weight: 500; color: var(--dim); }
+.links a:hover { color: var(--gold2); }
+@media (max-width: 760px) { .links { display: none; } nav .btn { margin-left: auto; } }
+@media (max-width: 400px) { .brand span { display: none; } }
 
-/* ---------- stats ---------- */
-.stats { background: linear-gradient(90deg, #2a1208, #3a1a0a 50%, #2a1208); border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); padding: 22px 0; }
-.stats .wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; text-align: center; }
-.stats b { display: block; font-family: Cinzel, serif; font-size: clamp(22px, 3vw, 32px); color: var(--gold2); }
-.stats span { color: var(--dim); font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
-@media (max-width: 700px) { .stats .wrap { grid-template-columns: repeat(2, 1fr); } .stats .wrap div:last-child { grid-column: span 2; } .stats span { letter-spacing: 0; } }
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(17,10,16,.94) 0%, rgba(17,10,16,.72) 48%, rgba(17,10,16,.35) 100%), url(img/hero_bg.jpg) center 35% / cover; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 24px; padding-top: 48px; padding-bottom: 40px; }
+.logo { width: 100%; max-width: 380px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)); margin: 0 0 6px -6px; }
+.hero h1 { font-size: 17px; font-weight: 500; color: #eadfce; margin: 4px 0 20px; max-width: 420px; line-height: 1.55; }
+.hero h1 b { color: var(--gold2); font-weight: 700; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chip { font-size: 12.5px; font-weight: 700; color: var(--ink); background: rgba(255,255,255,.06); border: 1px solid var(--line); padding: 5px 11px; border-radius: 99px; }
+.chip b { color: var(--gold); }
+.lineup { width: 100%; max-width: 500px; justify-self: center; filter: drop-shadow(0 10px 24px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255, 190, 110, .25)); }
+@media (max-width: 820px) {
+  .hero { background: linear-gradient(180deg, rgba(17,10,16,.55), rgba(17,10,16,.92)), url(img/hero_bg.jpg) center / cover; }
+  .hero .wrap { grid-template-columns: 1fr; text-align: center; padding-top: 32px; }
+  .logo, .hero h1 { margin-left: auto; margin-right: auto; }
+  .ctas, .chips { justify-content: center; }
+  .lineup { max-width: 380px; }
+}
 
-/* ---------- features ---------- */
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 50px; }
-@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
-.card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.5), 0 0 0 1px var(--gold); }
-.card img { width: 100%; aspect-ratio: 27 / 32; object-fit: cover; }
-.card div { padding: 16px 18px 20px; }
-.card h3 { font-size: 19px; color: var(--gold2); margin-bottom: 6px; }
-.card p { margin: 0; color: var(--dim); font-size: 14.5px; }
+/* features */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-4px); border-color: var(--line2); }
+.card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; }
+.card div { padding: 12px 14px 14px; }
+.card h3 { margin: 0 0 3px; font-size: 15px; color: var(--gold2); }
+.card p { margin: 0; color: var(--dim); font-size: 13px; line-height: 1.5; }
 
-/* ---------- bosses ---------- */
-.bosses { background: radial-gradient(ellipse at 50% 70%, rgba(200, 40, 20, .25), transparent 60%), linear-gradient(#120a10, #1e0a0c 50%, #120a10); }
-.boss-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; align-items: end; }
-@media (max-width: 760px) { .boss-row { grid-template-columns: 1fr; } }
-.boss { text-align: center; }
-.boss .pic { height: 300px; display: flex; align-items: flex-end; justify-content: center; position: relative; }
-.boss .pic::after { content: ""; position: absolute; bottom: 4px; width: 60%; height: 26px; border-radius: 50%; background: rgba(0,0,0,.55); filter: blur(6px); z-index: 0; }
-.boss .pic img { max-height: 290px; width: auto; position: relative; z-index: 1; transition: transform .3s; }
-.boss:hover .pic img { transform: scale(1.06) translateY(-6px); }
-.boss h3 { font-size: 24px; margin-top: 14px; }
-.boss .where { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
-.boss p { color: var(--dim); font-size: 14.5px; margin: 6px auto 0; max-width: 320px; }
-.b1 h3 { color: #ffc46a; } .b2 h3 { color: #c79bff; } .b3 h3 { color: #ff7a4a; }
-.b1 .pic img { filter: drop-shadow(0 0 22px rgba(255, 170, 60, .55)); }
-.b2 .pic img { filter: drop-shadow(0 0 22px rgba(170, 110, 255, .55)); }
-.b3 .pic img { filter: drop-shadow(0 0 22px rgba(255, 90, 30, .6)); }
+/* bosses */
+.bosses { background: radial-gradient(ellipse at 50% 100%, rgba(190, 40, 20, .18), transparent 65%), var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.boss-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 700px) { .boss-row { grid-template-columns: 1fr; } }
+.boss { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px 16px; text-align: center; }
+.boss .pic { height: 170px; display: flex; align-items: flex-end; justify-content: center; }
+.boss .pic img { max-height: 170px; width: auto; transition: transform .25s; }
+.boss:hover .pic img { transform: scale(1.06); }
+.boss h3 { margin: 12px 0 0; font-family: Cinzel, serif; font-size: 19px; }
+.boss .where { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-top: 2px; }
+.boss p { margin: 6px 0 0; color: var(--dim); font-size: 13px; }
+.b1 h3 { color: #ffc46a; } .b2 h3 { color: #c79bff; } .b3 h3 { color: #ff8452; }
+.b1 img { filter: drop-shadow(0 0 14px rgba(255, 170, 60, .45)); } .b2 img { filter: drop-shadow(0 0 14px rgba(170, 110, 255, .45)); } .b3 img { filter: drop-shadow(0 0 14px rgba(255, 90, 30, .5)); }
 
-/* ---------- trailer ---------- */
-.trailer .wrap { display: grid; grid-template-columns: 380px 1fr; gap: 60px; align-items: center; }
-@media (max-width: 860px) { .trailer .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; } .trailer h2, .trailer .kicker { text-align: center !important; } }
-.phone { width: 340px; max-width: 86vw; border-radius: 40px; padding: 12px; background: linear-gradient(#3a2a2a, #120a0c); box-shadow: 0 0 0 2px var(--gold), 0 30px 70px rgba(0,0,0,.7); }
-.phone video { width: 100%; border-radius: 30px; display: block; background: #000; aspect-ratio: 9 / 16; }
-.trailer h2, .trailer .kicker { text-align: left; }
-.trailer ul { list-style: none; padding: 0; margin: 22px 0 30px; color: var(--ink); }
-.trailer li { padding: 7px 0 7px 34px; position: relative; }
-.trailer li::before { content: "\2694"; position: absolute; left: 0; color: var(--gold); font-size: 20px; line-height: 1.3; }
+/* trailer + install */
+.split { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: center; }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; justify-items: center; } }
+.phone { width: 260px; border-radius: 30px; padding: 9px; background: #0b0609; box-shadow: 0 0 0 1.5px var(--line2), 0 20px 50px rgba(0,0,0,.6); }
+.phone video { width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; display: block; background: #000; }
+.split h2 { margin-bottom: 18px; }
+.steps { list-style: none; margin: 0 0 22px; padding: 0; counter-reset: s; display: grid; gap: 10px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; }
+.steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 800 13px Inter, sans-serif; color: #2a1406;
+  background: linear-gradient(#ffe2a0, var(--gold)); }
+.steps b { color: var(--gold2); font-size: 14px; display: block; }
+.steps span { color: var(--dim); font-size: 13px; }
+.note { color: var(--dim); font-size: 12.5px; margin: 12px 0 0; }
 
-/* ---------- install ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 46px; counter-reset: s; }
-@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
-.step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px 20px 22px; position: relative; }
-.step::before { counter-increment: s; content: counter(s); position: absolute; top: -18px; left: 20px; width: 38px; height: 38px; border-radius: 50%;
-  background: linear-gradient(#ffe39a, var(--gold) 60%, #b86a14); color: #2a1206; font: 900 19px/38px Cinzel, serif; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
-.step h3 { font-size: 17px; color: var(--gold2); margin: 6px 0 8px; }
-.step p { margin: 0; color: var(--dim); font-size: 14.5px; }
-.note { margin: 26px auto 0; max-width: 760px; background: rgba(242, 182, 56, .08); border: 1px dashed var(--line); border-radius: 14px; padding: 14px 18px; color: var(--dim); font-size: 14px; text-align: center; }
-
-/* ---------- community ---------- */
-.social { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
-.soc { display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 16px 26px; border-radius: 16px; min-width: 250px; font-weight: 800; font-size: 17px;
-  transition: transform .15s, box-shadow .15s; }
-.soc:hover { transform: translateY(-3px); }
-.soc svg { width: 34px; height: 34px; flex: none; }
-.soc small { display: block; font-weight: 600; font-size: 13px; opacity: .85; }
-.discord { background: #5865f2; color: #fff; box-shadow: 0 10px 28px rgba(88, 101, 242, .45); }
-.tiktok { background: #111; color: #fff; box-shadow: 0 0 0 2px #25f4ee, 4px 4px 0 2px #fe2c55; }
-
-/* ---------- final ---------- */
-.final { text-align: center; background: linear-gradient(180deg, var(--bg) 0%, rgba(18,10,16,.55) 40%, rgba(18,10,16,.9) 100%), url(img/hero_bg.jpg) center 70% / cover; padding: 110px 0 120px; }
-.final h2 { margin-bottom: 26px; }
-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: #8a7a6c; font-size: 13px; text-align: center; }
+/* community / final */
+.final { text-align: center; background: linear-gradient(180deg, var(--bg) 0%, rgba(17,10,16,.75) 50%, var(--bg) 100%), url(img/hero_bg.jpg) center 70% / cover; border-top: 1px solid var(--line); }
+.final .ctas { justify-content: center; margin-top: 22px; }
+.soc { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 14.5px; transition: transform .15s; }
+.soc:hover { transform: translateY(-2px); }
+.soc svg { width: 22px; height: 22px; }
+.discord { background: #5865f2; color: #fff; }
+.tiktok { background: #000; color: #fff; box-shadow: 2px 2px 0 #fe2c55, -2px -2px 0 #25f4ee; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 30px; text-align: center; color: #7d6e62; font-size: 12.5px; }
 footer a { color: var(--dim); }
 
-/* ---------- reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
+/* small touches */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
 .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { animation: none !important; } }
-
-/* toast for "link coming soon" */
-#toast { visibility: hidden; position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(120px); background: #2a1a10; border: 2px solid var(--gold); color: var(--gold2);
-  padding: 12px 22px; border-radius: 12px; font-weight: 700; z-index: 99; transition: transform .3s; text-align: center; }
-#toast.show { visibility: visible; transform: translateX(-50%) translateY(0); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+#toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 90px); visibility: hidden; background: #24160e; border: 1px solid var(--gold); color: var(--gold2);
+  padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; z-index: 99; transition: transform .25s; }
+#toast.show { visibility: visible; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
 
-<nav id="nav">
+<nav>
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon.png" alt=""><span>Heroes Save the World</span></a>
-    <div class="links">
-      <a href="#features">Features</a><a href="#bosses">Bosses</a><a href="#trailer">Trailer</a><a href="#install">Install</a><a href="#community">Community</a>
-    </div>
-    <a class="btn btn-sm js-download" href="#">Download</a>
+    <div class="links"><a href="#features">Features</a><a href="#bosses">Bosses</a><a href="#trailer">Trailer</a><a href="#community">Community</a></div>
+    <a class="btn btn-dl btn-sm js-dl" href="#">Download</a>
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
 <header class="hero" id="top">
-  <img class="logo" src="img/logo.webp" alt="Heroes Save the World">
-  <p class="tagline">A world is falling to monsters. Only heroes can save it.</p>
-  <div class="cta-row">
-    <a class="btn btn-dl js-download" href="#">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.1c-1.78 0-3.43.38-4.92 1.04L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-      <span>DOWNLOAD FOR ANDROID<small>Free to play &middot; APK</small></span>
-    </a>
-    <a class="btn btn-ghost" href="#trailer">&#9654;&nbsp; Watch trailer</a>
+  <div class="wrap">
+    <div>
+      <img class="logo" src="img/logo.webp" alt="Heroes Save the World">
+      <h1>A world is falling to monsters. Recruit heroes, team up with friends and <b>save the world</b> in this online fantasy RPG.</h1>
+      <div class="ctas">
+        <a class="btn btn-dl js-dl" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.1c-1.78 0-3.43.38-4.92 1.04L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          <span>Download for Android<small>Free &middot; APK</small></span>
+        </a>
+        <a class="btn btn-line" href="#trailer">&#9654;&nbsp; Trailer</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>13</b> heroes</span><span class="chip"><b>3</b> kingdoms</span><span class="chip"><b>Live</b> co-op</span><span class="chip"><b>7</b> rarities</span><span class="chip">Forge <b>+100</b></span>
+      </div>
+    </div>
+    <img class="lineup px" src="img/lineup.webp" alt="The heroes">
   </div>
-  <p class="meta"><b>Free</b> &middot; Online fantasy RPG &middot; Play with friends</p>
-  <img class="lineup pixel" src="img/lineup.webp" alt="The heroes of Heroes Save the World">
 </header>
 
-<div class="stats">
-  <div class="wrap">
-    <div><b>13</b><span>Heroes</span></div>
-    <div><b>3</b><span>Kingdoms</span></div>
-    <div><b>LIVE</b><span>Online co-op</span></div>
-    <div><b>7</b><span>Gear rarities</span></div>
-    <div><b>+100</b><span>Forge levels</span></div>
-  </div>
-</div>
-
-<!-- ================= FEATURES ================= -->
 <section id="features">
   <div class="wrap">
-    <div class="kicker reveal">Your adventure</div>
-    <h2 class="reveal">Everything a hero needs</h2>
-    <p class="lead reveal">Build your team, gear them up and fight your way across a huge online world, alone or with friends.</p>
+    <div class="head reveal"><span class="eyebrow">Features</span><h2>Everything a hero needs</h2></div>
     <div class="grid">
-      <article class="card reveal"><img class="pixel" src="img/f_heroes.webp" alt="" loading="lazy"><div><h3>13 Heroes</h3><p>Warrior, Priest, Archer, Mage, Necromancer, Dragon Knight, Demon Queen and more. Each one fights their own way.</p></div></article>
-      <article class="card reveal"><img class="pixel" src="img/f_gear.webp" alt="" loading="lazy"><div><h3>Gear You Can See</h3><p>Every helmet, armour and weapon changes how your hero looks, from Common all the way up to Demonic.</p></div></article>
-      <article class="card reveal"><img class="pixel" src="img/f_wings.webp" alt="" loading="lazy"><div><h3>Legendary Wings</h3><p>Angel, phoenix, frost fairy, abyssal demon and more. Some can only be won from dungeon bosses.</p></div></article>
-      <article class="card reveal"><img class="pixel" src="img/f_world.webp" alt="" loading="lazy"><div><h3>One Open World</h3><p>Roam Aldmere, Valcrest and the Jade Empire. You'll see other players walking the same world as you.</p></div></article>
-      <article class="card reveal"><img class="pixel" src="img/f_coop.webp" alt="" loading="lazy"><div><h3>Live Co-op</h3><p>Party up with a friend. Each of you brings 2 heroes into the same live battle.</p></div></article>
-      <article class="card reveal"><img class="pixel" src="img/f_bosses.webp" alt="" loading="lazy"><div><h3>Dungeons &amp; Bosses</h3><p>Fight through monster waves to giant bosses, each with its own deadly attacks.</p></div></article>
-      <article class="card reveal"><img class="pixel" src="img/f_loot.webp" alt="" loading="lazy"><div><h3>Mythic &amp; Demonic Loot</h3><p>Hunt the rarest items in the game. Mythics only drop from dungeon bosses.</p></div></article>
-      <article class="card reveal"><img class="pixel" src="img/f_forge.webp" alt="" loading="lazy"><div><h3>Forge to +100</h3><p>Upgrade your favourite gear at the forge, one strike at a time, until it reaches +100.</p></div></article>
+      <article class="card reveal"><img class="px" src="img/f_heroes.webp" alt="" loading="lazy"><div><h3>13 Heroes</h3><p>Warriors, mages, archers, a Dragon Knight, the Demon Queen and more.</p></div></article>
+      <article class="card reveal"><img class="px" src="img/f_gear.webp" alt="" loading="lazy"><div><h3>Gear You Can See</h3><p>Every item changes your hero's look, from Common to Demonic.</p></div></article>
+      <article class="card reveal"><img class="px" src="img/f_wings.webp" alt="" loading="lazy"><div><h3>Legendary Wings</h3><p>Angel, phoenix, demon and boss-only wings.</p></div></article>
+      <article class="card reveal"><img class="px" src="img/f_world.webp" alt="" loading="lazy"><div><h3>Open World</h3><p>Aldmere, Valcrest and the Jade Empire, shared with other players.</p></div></article>
+      <article class="card reveal"><img class="px" src="img/f_coop.webp" alt="" loading="lazy"><div><h3>Live Co-op</h3><p>Party up with a friend, 2 heroes each, in the same live fight.</p></div></article>
+      <article class="card reveal"><img class="px" src="img/f_bosses.webp" alt="" loading="lazy"><div><h3>Dungeons</h3><p>Fight through monster waves to a giant boss at the end.</p></div></article>
+      <article class="card reveal"><img class="px" src="img/f_loot.webp" alt="" loading="lazy"><div><h3>Rare Loot</h3><p>Mythic and demonic items for the bravest heroes.</p></div></article>
+      <article class="card reveal"><img class="px" src="img/f_forge.webp" alt="" loading="lazy"><div><h3>Forge to +100</h3><p>Upgrade your favourite gear one strike at a time.</p></div></article>
     </div>
   </div>
 </section>
 
-<!-- ================= BOSSES ================= -->
 <section class="bosses" id="bosses">
   <div class="wrap">
-    <div class="kicker reveal">Dungeon bosses</div>
-    <h2 class="reveal">Can your team survive?</h2>
-    <p class="lead reveal">Dungeons are hidden all over the world. At the bottom of each one, something huge is waiting.</p>
+    <div class="head reveal"><span class="eyebrow">Dungeon bosses</span><h2>Can your team survive?</h2></div>
     <div class="boss-row">
-      <div class="boss b1 reveal"><div class="pic"><img class="pixel" src="img/dg_sandmaw.webp" alt="Sandmaw" loading="lazy"></div>
-        <div class="where">Valcrest &middot; Tomb of the Sandmaw</div><h3>Sandmaw</h3><p>A giant sandworm that swallowed a pharaoh's tomb, gold and all.</p></div>
-      <div class="boss b2 reveal"><div class="pic"><img class="pixel" src="img/dg_orochi.webp" alt="Orochi" loading="lazy"></div>
-        <div class="where">Jade Empire &middot; Drowned Shrine</div><h3>Orochi</h3><p>Eight heads rise from the black water, each with venomous fangs.</p></div>
-      <div class="boss b3 reveal"><div class="pic"><img class="pixel" src="img/dg_ashura.webp" alt="Ashura" loading="lazy"></div>
-        <div class="where">Jade Empire &middot; Thousand Blades</div><h3>Ashura</h3><p>A six-armed warlord with a katana in every hand and a wheel of fire behind him.</p></div>
+      <div class="boss b1 reveal"><div class="pic"><img class="px" src="img/dg_sandmaw.webp" alt="Sandmaw" loading="lazy"></div><h3>Sandmaw</h3><div class="where">Valcrest</div><p>A giant sandworm that swallowed a pharaoh's tomb.</p></div>
+      <div class="boss b2 reveal"><div class="pic"><img class="px" src="img/dg_orochi.webp" alt="Orochi" loading="lazy"></div><h3>Orochi</h3><div class="where">Jade Empire</div><p>Eight venomous heads rising from black water.</p></div>
+      <div class="boss b3 reveal"><div class="pic"><img class="px" src="img/dg_ashura.webp" alt="Ashura" loading="lazy"></div><h3>Ashura</h3><div class="where">Jade Empire</div><p>Six arms, six katanas and a wheel of fire.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= TRAILER ================= -->
-<section class="trailer" id="trailer">
-  <div class="wrap">
+<section id="trailer">
+  <div class="wrap split">
     <div class="phone reveal"><video src="trailer.mp4" poster="img/trailer_poster.jpg" controls playsinline preload="none"></video></div>
-    <div class="reveal">
-      <div class="kicker">Watch the trailer</div>
-      <h2>Gather your heroes</h2>
-      <ul>
-        <li>Recruit 13 heroes and build your perfect team</li>
-        <li>Explore three kingdoms in one huge open world</li>
-        <li>Team up with friends in live online battles</li>
-        <li>Defeat giant bosses for mythic and demonic loot</li>
-      </ul>
-      <a class="btn btn-dl js-download" href="#">
+    <div class="reveal" id="install">
+      <span class="eyebrow">Get the game</span>
+      <h2>Install in a minute</h2>
+      <ol class="steps">
+        <li><div><b>Download the APK</b><span>Tap Download for Android, then the download button on the next page.</span></div></li>
+        <li><div><b>Open the file</b><span>Open it from your notifications or your Downloads folder.</span></div></li>
+        <li><div><b>Allow the install</b><span>If Android asks, allow "install unknown apps", then tap Install.</span></div></li>
+        <li><div><b>Play</b><span>Create your free account and start your adventure. Internet needed.</span></div></li>
+      </ol>
+      <a class="btn btn-dl js-dl" href="#">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
-        <span>PLAY FREE NOW<small>Android APK</small></span>
+        <span>Download for Android<small>Free &middot; APK</small></span>
       </a>
+      <p class="note">The game isn't on Google Play yet, so Android may warn about apps from outside the Play Store. Only download it from this page or our Discord.</p>
     </div>
   </div>
 </section>
 
-<!-- ================= INSTALL ================= -->
-<section id="install" style="background: var(--bg2);">
-  <div class="wrap">
-    <div class="kicker reveal">How to install</div>
-    <h2 class="reveal">Ready in four steps</h2>
-    <div class="steps">
-      <div class="step reveal"><h3>Download</h3><p>Tap <b>Download for Android</b>. On the download page, tap the download button to save the APK file.</p></div>
-      <div class="step reveal"><h3>Open the file</h3><p>When it finishes, open the downloaded file from your notifications or your <b>Downloads</b> folder.</p></div>
-      <div class="step reveal"><h3>Allow the install</h3><p>If Android asks, allow your browser or file app to <b>install unknown apps</b>, then go back and tap <b>Install</b>.</p></div>
-      <div class="step reveal"><h3>Play!</h3><p>Open Heroes Save the World, create your free account and start your adventure. An internet connection is needed.</p></div>
-    </div>
-    <p class="note reveal">The game isn't on Google Play yet, so Android may show a warning about apps from outside the Play Store. Only download the game from this page or our official Discord.</p>
-  </div>
-</section>
-
-<!-- ================= COMMUNITY ================= -->
-<section id="community">
-  <div class="wrap">
-    <div class="kicker reveal">Join the community</div>
-    <h2 class="reveal">Chat with players &amp; get dev updates</h2>
-    <p class="lead reveal">Find a party, share your best gear, report bugs and be the first to hear about new heroes and bosses.</p>
-    <div class="social reveal">
+<section class="final" id="community">
+  <div class="wrap reveal">
+    <span class="eyebrow">Community</span>
+    <h2>Join the adventure</h2>
+    <p style="color: var(--dim); margin: 8px auto 0; max-width: 460px;">Find a party, share your gear and get dev updates first.</p>
+    <div class="ctas">
       <a class="soc discord" href="https://discord.gg/pcUcqhDpAq" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
-        <span>Join our Discord<small>discord.gg/pcUcqhDpAq</small></span></a>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
       <a class="soc tiktok" href="https://www.tiktok.com/@ayeshaadevs" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.5a3 3 0 1 1-2.1-2.9V9.1a6.4 6.4 0 1 0 5.5 6.4V8.6a8 8 0 0 0 4.7 1.5V6.7a4.8 4.8 0 0 1-4.7-4.7z"/></svg>
-        <span>Follow on TikTok<small>@ayeshaadevs</small></span></a>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.5a3 3 0 1 1-2.1-2.9V9.1a6.4 6.4 0 1 0 5.5 6.4V8.6a8 8 0 0 0 4.7 1.5V6.7a4.8 4.8 0 0 1-4.7-4.7z"/></svg>TikTok</a>
+      <a class="btn btn-dl js-dl" href="#">Download for Android</a>
     </div>
   </div>
 </section>
 
-<!-- ================= FINAL CTA ================= -->
-<section class="final">
-  <div class="wrap">
-    <h2 class="reveal">The world needs heroes.<br>Will you answer the call?</h2>
-    <a class="btn btn-dl js-download reveal" href="#">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.1c-1.78 0-3.43.38-4.92 1.04L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-      <span>DOWNLOAD FOR ANDROID<small>Free to play &middot; APK</small></span>
-    </a>
-  </div>
-</section>
+<footer>&copy; <span id="year">2026</span> AyeshaDev &middot; Heroes Save the World &middot; Android is a trademark of Google LLC.</footer>
 
-<footer>
-  <div class="wrap">
-    &copy; <span id="year">2026</span> AyeshaDev &middot; Heroes Save the World &middot;
-    <a href="https://discord.gg/pcUcqhDpAq" target="_blank" rel="noopener">Discord</a> &middot;
-    <a href="https://www.tiktok.com/@ayeshaadevs" target="_blank" rel="noopener">TikTok</a><br>
-    Android is a trademark of Google LLC.
-  </div>
-</footer>
-
-<div id="toast">The download link is coming soon. Join our Discord to hear first!</div>
+<div id="toast">Download link coming soon. Join our Discord to hear first!</div>
 
 <script>
-/* =====================================================================
-   PASTE YOUR MEDIAFIRE DOWNLOAD LINK BETWEEN THE QUOTES BELOW.
-   Every download button on the page uses it.
-   ===================================================================== */
+/* ===== PASTE YOUR MEDIAFIRE LINK BETWEEN THE QUOTES. Every Download button uses it. ===== */
 const DOWNLOAD_URL = "";
 
 (function () {
   const ok = /^https?:\/\//.test(DOWNLOAD_URL);
   const toast = document.getElementById("toast");
-  document.querySelectorAll(".js-download").forEach(function (a) {
-    if (ok) {
-      a.href = DOWNLOAD_URL;
-      a.target = "_blank";
-      a.rel = "noopener";
-    } else {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        toast.classList.add("show");
-        setTimeout(function () { toast.classList.remove("show"); }, 3200);
-      });
-    }
+  document.querySelectorAll(".js-dl").forEach(function (a) {
+    if (ok) { a.href = DOWNLOAD_URL; a.target = "_blank"; a.rel = "noopener"; return; }
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      toast.classList.add("show");
+      setTimeout(function () { toast.classList.remove("show"); }, 3000);
+    });
   });
-  // solid nav after scrolling
-  const nav = document.getElementById("nav");
-  const onScroll = function () { nav.classList.toggle("solid", window.scrollY > 40); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  // fade sections in as they scroll into view
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 }) : null;
-  document.querySelectorAll(".reveal").forEach(function (el, i) {
-    el.style.transitionDelay = (i % 4) * 70 + "ms";
-    if (io) { io.observe(el); } else { el.classList.add("in"); }
-  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + "ms"; io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
 </script>
