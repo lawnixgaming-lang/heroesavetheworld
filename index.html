@@ -41,6 +41,16 @@ h2 { font-family: Cinzel, Georgia, serif; font-size: clamp(24px, 3.2vw, 32px); l
 .btn-dl { color: #fff; background: linear-gradient(#6fe06a, var(--green) 50%, var(--green2)); box-shadow: 0 6px 20px rgba(70, 200, 83, .35), inset 0 -2px 0 rgba(0,0,0,.2); }
 .btn-dl small { display: block; font-size: 11px; font-weight: 600; opacity: .9; margin-top: -2px; }
 .btn-dl span { line-height: 1.25; }
+.btn-win { color: #fff; background: linear-gradient(#5cb4ff, #2a86e8 50%, #1658b0); box-shadow: 0 6px 20px rgba(42, 134, 232, .35), inset 0 -2px 0 rgba(0,0,0,.2); }
+.btn-win small { display: block; font-size: 11px; font-weight: 600; opacity: .9; margin-top: -2px; }
+.btn-win span { line-height: 1.25; }
+.platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+@media (max-width: 560px) { .platforms { grid-template-columns: 1fr; } }
+.plat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.plat h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--gold2); }
+.plat h3 svg { width: 20px; height: 20px; }
+.plat .steps { margin: 0; }
+.plat .btn { justify-content: center; margin-top: auto; }
 .btn-line { color: var(--gold2); border: 1.5px solid var(--line2); background: rgba(0,0,0,.25); }
 .btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 10px; }
 
@@ -138,7 +148,7 @@ footer a { color: var(--dim); }
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon.png" alt=""><span>Heroes Save the World</span></a>
     <div class="links"><a href="#features">Features</a><a href="#bosses">Bosses</a><a href="#trailer">Trailer</a><a href="#community">Community</a></div>
-    <a class="btn btn-dl btn-sm js-dl" href="#">Download</a>
+    <a class="btn btn-dl btn-sm" href="#install">Download</a>
   </div>
 </nav>
 
@@ -148,9 +158,13 @@ footer a { color: var(--dim); }
       <img class="logo" src="img/logo.webp" alt="Heroes Save the World">
       <h1>A world is falling to monsters. Recruit heroes, team up with friends and <b>save the world</b> in this online fantasy RPG.</h1>
       <div class="ctas">
-        <a class="btn btn-dl js-dl" href="#">
+        <a class="btn btn-dl js-android" href="#">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.1c-1.78 0-3.43.38-4.92 1.04L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-          <span>Download for Android<small>Free &middot; APK</small></span>
+          <span>Android<small>Free &middot; APK</small></span>
+        </a>
+        <a class="btn btn-win js-windows" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4.6l8.2-1.1v7.9H2V4.6zm9.2-1.3L22 1.8v9.6H11.2V3.3zM2 12.4h8.2v7.9L2 19.2v-6.8zm9.2 0H22v9.8l-10.8-1.5v-8.3z"/></svg>
+          <span>Windows PC<small>Free &middot; Download</small></span>
         </a>
         <a class="btn btn-line" href="#trailer">&#9654;&nbsp; Trailer</a>
       </div>
@@ -195,17 +209,27 @@ footer a { color: var(--dim); }
     <div class="reveal" id="install">
       <span class="eyebrow">Get the game</span>
       <h2>Install in a minute</h2>
-      <ol class="steps">
-        <li><div><b>Download the APK</b><span>Tap Download for Android, then the download button on the next page.</span></div></li>
-        <li><div><b>Open the file</b><span>Open it from your notifications or your Downloads folder.</span></div></li>
-        <li><div><b>Allow the install</b><span>If Android asks, allow "install unknown apps", then tap Install.</span></div></li>
-        <li><div><b>Play</b><span>Create your free account and start your adventure. Internet needed.</span></div></li>
-      </ol>
-      <a class="btn btn-dl js-dl" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
-        <span>Download for Android<small>Free &middot; APK</small></span>
-      </a>
-      <p class="note">The game isn't on Google Play yet, so Android may warn about apps from outside the Play Store. Only download it from this page or our Discord.</p>
+      <div class="platforms">
+        <div class="plat">
+          <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.1c-1.78 0-3.43.38-4.92 1.04L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</h3>
+          <ol class="steps">
+            <li><div><b>Download the APK</b><span>Tap the button, then Download on the MEGA page.</span></div></li>
+            <li><div><b>Open the file</b><span>From your notifications or your Downloads folder.</span></div></li>
+            <li><div><b>Allow the install</b><span>If Android asks, allow "install unknown apps", then tap Install.</span></div></li>
+          </ol>
+          <a class="btn btn-dl js-android" href="#"><span>Download for Android<small>Free &middot; APK</small></span></a>
+        </div>
+        <div class="plat">
+          <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4.6l8.2-1.1v7.9H2V4.6zm9.2-1.3L22 1.8v9.6H11.2V3.3zM2 12.4h8.2v7.9L2 19.2v-6.8zm9.2 0H22v9.8l-10.8-1.5v-8.3z"/></svg>Windows PC</h3>
+          <ol class="steps">
+            <li><div><b>Download the game</b><span>Tap the button, then Download on the MEGA page.</span></div></li>
+            <li><div><b>Unzip it</b><span>Right-click the ZIP, choose "Extract All", then open the folder.</span></div></li>
+            <li><div><b>Run the game</b><span>Double-click the .exe. If Windows warns you, click "More info", then "Run anyway".</span></div></li>
+          </ol>
+          <a class="btn btn-win js-windows" href="#"><span>Download for Windows<small>Free &middot; Windows 10 / 11</small></span></a>
+        </div>
+      </div>
+      <p class="note">The game isn't on Google Play or the Microsoft Store yet, so your phone or PC may warn you about it. Only download it from this page or our Discord. One free account works on both: sign in to keep your progress.</p>
     </div>
   </div>
 </section>
@@ -220,30 +244,39 @@ footer a { color: var(--dim); }
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
       <a class="soc tiktok" href="https://www.tiktok.com/@ayeshaadevs" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.5a3 3 0 1 1-2.1-2.9V9.1a6.4 6.4 0 1 0 5.5 6.4V8.6a8 8 0 0 0 4.7 1.5V6.7a4.8 4.8 0 0 1-4.7-4.7z"/></svg>TikTok</a>
-      <a class="btn btn-dl js-dl" href="#">Download for Android</a>
+      <a class="btn btn-dl js-android" href="#">Android</a>
+      <a class="btn btn-win js-windows" href="#">Windows PC</a>
     </div>
   </div>
 </section>
 
-<footer>&copy; <span id="year">2026</span> AyeshaDev &middot; Heroes Save the World &middot; Android is a trademark of Google LLC.</footer>
+<footer>&copy; <span id="year">2026</span> AyeshaDev &middot; Heroes Save the World &middot; Android is a trademark of Google LLC. Windows is a trademark of Microsoft Corporation.</footer>
 
-<div id="toast">Download link coming soon. Join our Discord to hear first!</div>
+<div id="toast">This download is coming soon. Join our Discord to hear first!</div>
 
 <script>
-/* ===== PASTE YOUR MEDIAFIRE LINK BETWEEN THE QUOTES. Every Download button uses it. ===== */
-const DOWNLOAD_URL = "";
+/* ===== PASTE YOUR DOWNLOAD LINKS BETWEEN THE QUOTES (MediaFire, Google Drive, GitHub Releases...). =====
+   Every Android button uses ANDROID_URL, every Windows button uses WINDOWS_URL.
+   Leave one empty and its buttons say "coming soon". */
+const ANDROID_URL = "https://mega.nz/file/wRlElaIY#wrEwlC0kdt1lHTbvpadFOCa19f0-KRDbWzMAYS4OSU4";
+const WINDOWS_URL = "https://mega.nz/file/tZUBxboB#UD2ysy-CaqdvPV2jlTuO11xzAQ1I3cL9iTqZE9lGth0";
 
 (function () {
-  const ok = /^https?:\/\//.test(DOWNLOAD_URL);
   const toast = document.getElementById("toast");
-  document.querySelectorAll(".js-dl").forEach(function (a) {
-    if (ok) { a.href = DOWNLOAD_URL; a.target = "_blank"; a.rel = "noopener"; return; }
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      toast.classList.add("show");
-      setTimeout(function () { toast.classList.remove("show"); }, 3000);
+  function hook(sel, url, name) {
+    const ok = /^https?:\/\//.test(url);
+    document.querySelectorAll(sel).forEach(function (a) {
+      if (ok) { a.href = url; a.target = "_blank"; a.rel = "noopener"; return; }
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        toast.textContent = "The " + name + " download is coming soon. Join our Discord to hear first!";
+        toast.classList.add("show");
+        setTimeout(function () { toast.classList.remove("show"); }, 3000);
+      });
     });
-  });
+  }
+  hook(".js-android", ANDROID_URL, "Android");
+  hook(".js-windows", WINDOWS_URL, "Windows");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
